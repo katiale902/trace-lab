@@ -15,6 +15,8 @@ def domain(value):
     return address.rsplit("@", 1)[1].lower().rstrip(".") if "@" in address else ""
 
 def analyze(raw):
+    if len(raw) > 2_000_000:
+        raise ValueError("Synthetic email input limit exceeded")
     msg = BytesParser(policy=policy.default).parsebytes(raw)
     sender = domain(msg.get("From"))
     reply = domain(msg.get("Reply-To"))
@@ -51,7 +53,10 @@ def analyze(raw):
             "findings": findings}
 
 def main():
-    reports = {p.name: analyze(p.read_bytes()) for p in sorted((BASE / "data").glob("*.eml"))}
+    reports = {}
+    for p in sorted((BASE / "data").glob("*.eml")):
+        with p.open('rb') as stream:
+            reports[p.name] = analyze(stream.read(2_000_001))
     target = BASE / "reports" / "findings.json"
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(reports, indent=2), encoding="utf-8")
