@@ -4,4 +4,12 @@ Offline analysis of synthetic network flow records. Identify repeated destinatio
 
 Scope: reserved documentation IP addresses only; Python standard library; deterministic fixtures; evidence hashes; regression tests; forensic report.
 
-Status: scope and fixture prepared; implementation and validation pending.
+Status: analyzer, eight tests and report prepared; execution pending.
+
+## Reproduce
+```sh
+python -m unittest discover -s projects/004-network-traffic -p 'test_*.py' -v
+python projects/004-network-traffic/analyzer.py
+```
+
+[Investigation report](INVESTIGATION.md)
