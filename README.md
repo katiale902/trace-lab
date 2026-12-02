@@ -14,7 +14,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 
 | Case | Research topic | Progress | Status |
 | --- | --- | --- | --- |
-| [001](projects/001-auth-log-analysis/) | Authentication log analysis | 4/5 | Verified; merge pending |
+| [001](projects/001-auth-log-analysis/) | Authentication log analysis | 5/5 | Complete |
 | 002 | Phishing email forensics | 0/5 | Proposed |
 | 003 | File integrity and digital evidence | 0/5 | Proposed |
 | 004 | Network traffic investigation | 0/5 | Proposed |
@@ -26,7 +26,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 - [x] Detection implementation and evidence hashing
 - [x] Verify regression tests and generated findings on current revision
 - [x] Investigation report and limitations
-- [ ] Final review and merge
+- [x] Final review and merge
 
 [Investigation report](projects/001-auth-log-analysis/INVESTIGATION.md) · [Workflow runs](https://github.com/katiale902/trace-lab/actions) · [Development PR](https://github.com/katiale902/trace-lab/pull/1)
 
