@@ -1,0 +1,26 @@
+[
+  {
+    "id": "I001",
+    "type": "domain",
+    "value": "sample.example",
+    "source": "synthetic-lab",
+    "confidence": 70,
+    "expires": "2027-01-01"
+  },
+  {
+    "id": "I002",
+    "type": "ip",
+    "value": "192.0.2.40",
+    "source": "synthetic-lab",
+    "confidence": 50,
+    "expires": "2026-01-01"
+  },
+  {
+    "id": "I003",
+    "type": "sha256",
+    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source": "synthetic-lab",
+    "confidence": 90,
+    "expires": "2027-01-01"
+  }
+]
