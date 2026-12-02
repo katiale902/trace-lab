@@ -1,0 +1,22 @@
+[
+  {
+    "id": "O001",
+    "type": "domain",
+    "value": "SAMPLE.EXAMPLE."
+  },
+  {
+    "id": "O002",
+    "type": "ip",
+    "value": "192.0.2.40"
+  },
+  {
+    "id": "O003",
+    "type": "sha256",
+    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "O004",
+    "type": "domain",
+    "value": "routine.example"
+  }
+]
