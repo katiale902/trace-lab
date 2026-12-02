@@ -3,6 +3,10 @@ import hashlib
 from analyzer import analyze, BASE
 
 class EmailTests(unittest.TestCase):
+    def test_oversized_email(self):
+        from analyzer import analyze
+        with self.assertRaises(ValueError):
+            analyze(b'x' * 2_000_001)
     def test_normal(self):
         self.assertEqual(analyze((BASE/"data/normal.eml").read_bytes())["findings"], [])
     def test_suspicious(self):
