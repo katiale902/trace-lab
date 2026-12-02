@@ -7,6 +7,14 @@ Independent security research lab: digital investigations, threat analysis, defe
 ![Investigation 001 visual MVP](assets/trace-lab-preview.svg)
 
 
+## Release readiness
+
+All five research investigations are complete. Release readiness is separate and remains under review.
+
+[Security policy](SECURITY.md) · [Security review](SECURITY-REVIEW.md) · [Contributing](CONTRIBUTING.md)
+
+Unified regression CI is prepared; validation and licensing decisions remain pending. Synthetic research only, not a production security product.
+
 ## Research progress
 
 Progress is completed milestones out of five: scope, implementation, regression verification, report, final review/merge. A written test is not a passed test.
