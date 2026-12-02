@@ -14,9 +14,16 @@ def snapshot(root):
         if path.is_symlink():
             raise ValueError("Symlinks are not supported")
         if path.is_file():
-            raw = path.read_bytes()
+            digest = hashlib.sha256()
+            size = 0
+            with path.open('rb') as stream:
+                while chunk := stream.read(65536):
+                    size += len(chunk)
+                    if size > 10_000_000:
+                        raise ValueError("Synthetic file input limit exceeded")
+                    digest.update(chunk)
             result[path.relative_to(root).as_posix()] = {
-                "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+                "sha256": digest.hexdigest(), "bytes": size}
         elif not path.is_dir():
             raise ValueError("Special files are not supported")
     return result
