@@ -1,4 +1,4 @@
-# Experiment 001 — Authentication Log Analysis
+# Experiment 001  Authentication Log Analysis
 
 ## Objective
 Develop a Python-based authentication log analyzer to identify suspicious login patterns and generate actionable security findings.
