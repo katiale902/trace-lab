@@ -12,7 +12,9 @@ BASE = Path(__file__).resolve().parent
 FIELDS = ["timestamp","src_ip","dst_ip","dst_port","protocol","bytes_out","action"]
 
 def analyze(raw):
-    reader = csv.DictReader(io.StringIO(raw.decode("utf-8")))
+    if len(raw) > 1_000_000:
+        raise ValueError("Synthetic flow input limit exceeded")
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8")), strict=True)
     if reader.fieldnames != FIELDS:
         raise ValueError("Unexpected CSV schema")
     groups = defaultdict(list)
@@ -30,6 +32,8 @@ def analyze(raw):
         if not 1 <= port <= 65535 or size < 0 or row["action"] not in ("allow","deny") or row["protocol"] not in ("TCP","UDP"):
             raise ValueError("Invalid flow values")
         count += 1
+        if count > 2000:
+            raise ValueError("Synthetic flow count limit exceeded")
         groups[src,dst].append((t,port,row["action"]))
         if size >= 10_000_000 and row["action"] == "allow":
             alerts.append({"rule":"TL-N002","src":src,"dst":dst,"row":count,"bytes":size})
@@ -45,7 +49,8 @@ def analyze(raw):
     return {"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"flows":count,"alerts":alerts}
 
 def main():
-    report = analyze((BASE/"data/flows.csv").read_bytes())
+    with (BASE/"data/flows.csv").open('rb') as stream:
+        report = analyze(stream.read(1_000_001))
     target = BASE/"reports/findings.json"
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(report,indent=2),encoding="utf-8")
