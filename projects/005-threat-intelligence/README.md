@@ -1,8 +1,8 @@
-# Investigation 005 — Threat intelligence analysis
+# Investigation 005: Threat intelligence analysis
 
 Offline correlation of synthetic indicators with synthetic observations. Exact normalized domain, IP and SHA-256 matches only. Record source, confidence and expiry; distinguish expired matches from current matches. No external feeds, DNS lookups or attribution.
 
-Status: analyzer, eight tests, workflow and report prepared; execution pending.
+Status: eight tests passed in [baseline CI](https://github.com/katiale902/trace-lab/actions/runs/46949965116). Final hardened workflow verification and merge pending.
 
 ## Reproduce
 ```sh
@@ -11,3 +11,5 @@ python projects/005-threat-intelligence/analyzer.py
 ```
 
 [Investigation report](INVESTIGATION.md)
+
+![Threat intelligence preview](../../assets/threat-intelligence-preview.svg)
