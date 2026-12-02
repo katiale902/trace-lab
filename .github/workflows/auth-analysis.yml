@@ -21,7 +21,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git init "$GITHUB_WORKSPACE"
+          git init --object-format=sha256 "$GITHUB_WORKSPACE"
           git -C "$GITHUB_WORKSPACE" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           git -C "$GITHUB_WORKSPACE" -c http.extraheader="$auth_header" fetch --no-tags --depth=1 origin "$GITHUB_REF"
           git -C "$GITHUB_WORKSPACE" checkout --detach FETCH_HEAD
