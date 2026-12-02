@@ -27,7 +27,6 @@ jobs:
         run: |
           auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           echo "::add-mask::$auth_header"
-          echo "::add-mask::$auth_header"
           git init --object-format=sha256 "$GITHUB_WORKSPACE"
           git -C "$GITHUB_WORKSPACE" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           git -C "$GITHUB_WORKSPACE" -c http.extraheader="$auth_header" fetch --no-tags --depth=1 origin "$GITHUB_SHA"
@@ -35,7 +34,7 @@ jobs:
           test "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Configure Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
 
@@ -47,7 +46,7 @@ jobs:
           python projects/004-network-traffic/analyzer.py
 
       - name: Upload investigation findings
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: network-traffic-findings
           path: projects/004-network-traffic/reports/findings.json
