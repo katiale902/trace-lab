@@ -6,7 +6,7 @@ Independent security research lab — digital investigations, threat analysis, d
 
 ![Investigation 001 visual MVP](assets/trace-lab-preview.svg)
 
-*Illustrative synthetic fixture findings; not a live dashboard.*
+*Verified synthetic fixture findings; not a live dashboard.*
 
 ## Research progress
 
@@ -14,7 +14,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 
 | Case | Research topic | Progress | Status |
 | --- | --- | --- | --- |
-| [001](projects/001-auth-log-analysis/) | Authentication log analysis | 3/5 | Verification pending |
+| [001](projects/001-auth-log-analysis/) | Authentication log analysis | 4/5 | Verified; merge pending |
 | 002 | Phishing email forensics | 0/5 | Proposed |
 | 003 | File integrity and digital evidence | 0/5 | Proposed |
 | 004 | Network traffic investigation | 0/5 | Proposed |
@@ -24,7 +24,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 
 - [x] Scope and synthetic fixture
 - [x] Detection implementation and evidence hashing
-- [ ] Verify regression tests and generated findings on current revision
+- [x] Verify regression tests and generated findings on current revision
 - [x] Investigation report and limitations
 - [ ] Final review and merge
 
