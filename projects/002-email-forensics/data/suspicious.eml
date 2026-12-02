@@ -1,0 +1,8 @@
+From: Billing <billing@sender.example>
+Reply-To: help@other.example
+To: analyst@lab.example
+Subject: Synthetic billing notice
+Authentication-Results: lab.example; dmarc=fail
+Content-Type: text/plain; charset=utf-8
+
+Training sample only. Reference https://other.example/notice
