@@ -2,6 +2,10 @@ name: Trace Lab - Authentication Analysis
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'projects/001-auth-log-analysis/**'
+      - '.github/workflows/auth-analysis.yml'
 
 permissions:
   contents: read
@@ -25,6 +29,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Run detection regression tests
+        run: python -m unittest discover -s projects/001-auth-log-analysis -p 'test_*.py' -v
 
       - name: Execute detection engine
         run: |
