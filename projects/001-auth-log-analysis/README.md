@@ -32,7 +32,7 @@ All data is synthetic. No production systems, external targets, or real user cre
 - Document limitations and recommendations.
 
 ## Status
-Implementation and investigation report prepared; regression execution pending.
+Implementation verified: nine tests passed; final merge pending.
 
 ## Date Initiated
 December 2, 2026
@@ -40,7 +40,7 @@ December 2, 2026
 
 ## Investigation results
 
-[Read the investigation report](INVESTIGATION.md). Expected fixture results: 16 events, 4 alerts, 2 high and 2 medium. These are manually reviewed expectations, not yet verified against the revised analyzer.
+[Read the investigation report](INVESTIGATION.md). Expected fixture results: 16 events, 4 alerts, 2 high and 2 medium. Confirmed by [CI run 46941882611](https://github.com/katiale902/trace-lab/actions/runs/46941882611).
 
 ## Reproduce
 
