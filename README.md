@@ -1,6 +1,36 @@
 # Trace Lab
 
-An independent security research lab focused on digital investigations, threat analysis, defensive security, and controlled technical experiments.
+Independent security research lab — digital investigations, threat analysis, defensive security and controlled technical experiments.
+
+[![Authentication analysis CI](https://github.com/katiale902/trace-lab/actions/workflows/auth-analysis.yml/badge.svg?branch=main)](https://github.com/katiale902/trace-lab/actions/workflows/auth-analysis.yml)
+
+![Investigation 001 visual MVP](assets/trace-lab-preview.svg)
+
+*Illustrative synthetic fixture findings; not a live dashboard.*
+
+## Research progress
+
+Progress is completed milestones out of five: scope, implementation, regression verification, report, final review/merge. A written test is not a passed test.
+
+| Case | Research topic | Progress | Status |
+| --- | --- | --- | --- |
+| [001](projects/001-auth-log-analysis/) | Authentication log analysis | 3/5 | Verification pending |
+| 002 | Phishing email forensics | 0/5 | Proposed |
+| 003 | File integrity and digital evidence | 0/5 | Proposed |
+| 004 | Network traffic investigation | 0/5 | Proposed |
+| 005 | Threat intelligence analysis | 0/5 | Proposed |
+
+### Current investigation: 001
+
+- [x] Scope and synthetic fixture
+- [x] Detection implementation and evidence hashing
+- [ ] Verify regression tests and generated findings on current revision
+- [x] Investigation report and limitations
+- [ ] Final review and merge
+
+[Investigation report](projects/001-auth-log-analysis/INVESTIGATION.md) · [Workflow runs](https://github.com/katiale902/trace-lab/actions) · [Development PR](https://github.com/katiale902/trace-lab/pull/1)
+
+The CI badge updates automatically for main. Milestone counts and the visual preview are maintained in Git commits as research progresses; they are not live telemetry. Private repository access is required.
 
 ## Research areas
 
@@ -13,15 +43,7 @@ An independent security research lab focused on digital investigations, threat a
 
 ## Project methodology
 
-Each weekly experiment targets a distinct practical skill and is scoped to a maximum of six hours, including documentation.
-
-Each project documents its objective, tools, implementation steps, evidence, findings, limitations, remediation recommendations where applicable, and completion criteria.
-
-## Research index
-
-No experiments have been published yet.
-
-Future experiments will be organized under `projects/`, with a dedicated README and sanitized supporting artifacts for each project.
+Each weekly experiment targets a distinct practical skill and is scoped to a maximum of six hours, including documentation. Each project documents its objective, tools, implementation steps, evidence, findings, limitations, remediation recommendations where applicable, and completion criteria.
 
 ## Research boundaries
 
