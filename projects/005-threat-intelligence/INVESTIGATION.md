@@ -21,4 +21,4 @@ Indicator SHA-256: `f792402de733217bd7127e60b8726e1e568624f2ce32bd2fe55480595292
 
 Observation SHA-256: `3e929134b994ed0f76e72490c275e88fa0758db93e8f85e2de0c36c8d6cf6f05`
 
-Final hardened workflow verification and merge pending.
+Merged and verified on main in [CI run 46978688337](https://github.com/katiale902/trace-lab/actions/runs/46978688337).
