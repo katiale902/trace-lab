@@ -1,1 +1,34 @@
+name: Trace Lab - Authentication Analysis
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Execute detection engine
+        run: |
+          python projects/001-auth-log-analysis/analyzer.py
+
+      - name: Upload investigation findings
+        uses: actions/upload-artifact@v4
+        with:
+          name: authentication-findings
+          path: projects/001-auth-log-analysis/reports/findings.json
+          retention-days: 7
+          if-no-files-found: error
 
