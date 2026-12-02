@@ -15,7 +15,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 | Case | Research topic | Progress | Status |
 | --- | --- | --- | --- |
 | [001](projects/001-auth-log-analysis/) | Authentication log analysis | 5/5 | Complete |
-| [002](projects/002-email-forensics/) | Phishing email forensics | 4/5 | Merged; verification pending |
+| [002](projects/002-email-forensics/) | Phishing email forensics | 5/5 | Complete |
 | [003](projects/003-file-integrity/) | File integrity and digital evidence | 2/5 | Verification pending |
 | 004 | Network traffic investigation | 0/5 | Proposed |
 | 005 | Threat intelligence analysis | 0/5 | Proposed |
@@ -32,7 +32,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 
 The CI badge updates automatically for main. Milestone counts and the visual preview are maintained in Git commits as research progresses; they are not live telemetry. Private repository access is required.
 
-### Current investigation: 002
+### Completed investigation: 002
 
 [![Email forensics CI](https://github.com/katiale902/trace-lab/actions/workflows/email-forensics.yml/badge.svg?branch=main)](https://github.com/katiale902/trace-lab/actions/workflows/email-forensics.yml)
 
@@ -40,9 +40,9 @@ The CI badge updates automatically for main. Milestone counts and the visual pre
 
 - [x] Scope and synthetic fixtures
 - [x] Offline analyzer and evidence hashing
-- [ ] Verify regression tests and generated findings
+- [x] Verify regression tests and generated findings
 - [x] Investigation report and limitations
-- [x] Final review and merge (PR merged; runtime verification outstanding)
+- [x] Final review and merge
 
 [Investigation report](projects/002-email-forensics/INVESTIGATION.md) · [Development PR](https://github.com/katiale902/trace-lab/pull/2)
 
