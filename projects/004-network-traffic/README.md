@@ -13,3 +13,5 @@ python projects/004-network-traffic/analyzer.py
 ```
 
 [Investigation report](INVESTIGATION.md)
+
+![Network traffic visual preview](../../assets/network-traffic-preview.svg)
