@@ -4,7 +4,7 @@ Offline analysis of synthetic network flow records. Identify repeated destinatio
 
 Scope: reserved documentation IP addresses only; Python standard library; deterministic fixtures; evidence hashes; regression tests; forensic report.
 
-Status: eight tests passed and three indicators observed in [CI run 46951129033](https://github.com/katiale902/trace-lab/actions/runs/46951129033). Final hardened workflow verification and merge pending.
+Status: eight tests passed and three indicators observed in [CI run 46951129033](https://github.com/katiale902/trace-lab/actions/runs/46951129033). Merged and verified on main in [CI run 46976348127](https://github.com/katiale902/trace-lab/actions/runs/46976348127).
 
 ## Reproduce
 ```sh
