@@ -5,6 +5,15 @@ from pathlib import Path
 from analyzer import snapshot, compare, BASE
 
 class IntegrityTests(unittest.TestCase):
+    def test_oversized_file(self):
+        import tempfile
+        from pathlib import Path
+        from analyzer import snapshot
+        with tempfile.TemporaryDirectory() as directory:
+            with (Path(directory) / 'large').open('wb') as stream:
+                stream.truncate(10_000_001)
+            with self.assertRaises(ValueError):
+                snapshot(directory)
     def test_fixture(self):
         r = compare(snapshot(BASE/"data/before"), snapshot(BASE/"data/after"))
         self.assertEqual(r, {"added":["new.txt"], "deleted":["removed.txt"], "modified":["record.txt"], "unchanged":["stable.txt"]})
