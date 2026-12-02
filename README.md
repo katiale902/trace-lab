@@ -6,7 +6,6 @@ Independent security research lab — digital investigations, threat analysis, d
 
 ![Investigation 001 visual MVP](assets/trace-lab-preview.svg)
 
-*Verified synthetic fixture findings; not a live dashboard.*
 
 ## Research progress
 
