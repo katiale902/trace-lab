@@ -16,7 +16,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 | --- | --- | --- | --- |
 | [001](projects/001-auth-log-analysis/) | Authentication log analysis | 5/5 | Complete |
 | [002](projects/002-email-forensics/) | Phishing email forensics | 5/5 | Complete |
-| 003 | File integrity and digital evidence | 0/5 | Proposed |
+| [003](projects/003-file-integrity/) | File integrity and digital evidence | 4/5 | Local tests passed; CI pending |
 | 004 | Network traffic investigation | 0/5 | Proposed |
 | 005 | Threat intelligence analysis | 0/5 | Proposed |
 
@@ -45,6 +45,12 @@ The CI badge updates automatically for main. Milestone counts and the visual pre
 - [x] Final review and merge
 
 [Investigation report](projects/002-email-forensics/INVESTIGATION.md) · [Development PR](https://github.com/katiale902/trace-lab/pull/2)
+
+### Current investigation: 003
+
+![Investigation 003 visual MVP](assets/file-integrity-preview.svg)
+
+[Investigation report](projects/003-file-integrity/INVESTIGATION.md) · [Development PR](https://github.com/katiale902/trace-lab/pull/3)
 
 ## Research areas
 
