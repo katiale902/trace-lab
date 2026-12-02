@@ -1,10 +1,10 @@
-# Investigation 004 — Network traffic analysis
+# Investigation 004: Network traffic analysis
 
 Offline analysis of synthetic network flow records. Identify repeated destination-port activity, unusually large outbound transfers and repeated denied connections. These are triage indicators, not proof of compromise. No packet capture, scanning or external connections.
 
 Scope: reserved documentation IP addresses only; Python standard library; deterministic fixtures; evidence hashes; regression tests; forensic report.
 
-Status: analyzer, eight tests and report prepared; execution pending.
+Status: eight tests passed and three indicators observed in [CI run 46951129033](https://github.com/katiale902/trace-lab/actions/runs/46951129033). Final hardened workflow verification and merge pending.
 
 ## Reproduce
 ```sh
