@@ -1,12 +1,11 @@
 # Trace Lab
 
-Independent security research lab — digital investigations, threat analysis, defensive security and controlled technical experiments.
+Independent security research lab: digital investigations, threat analysis, defensive security and controlled technical experiments.
 
 [![Authentication analysis CI](https://github.com/katiale902/trace-lab/actions/workflows/auth-analysis.yml/badge.svg?branch=main)](https://github.com/katiale902/trace-lab/actions/workflows/auth-analysis.yml)
 
 ![Investigation 001 visual MVP](assets/trace-lab-preview.svg)
 
-*Verified synthetic fixture findings; not a live dashboard.*
 
 ## Research progress
 
@@ -17,8 +16,8 @@ Progress is completed milestones out of five: scope, implementation, regression 
 | [001](projects/001-auth-log-analysis/) | Authentication log analysis | 5/5 | Complete |
 | [002](projects/002-email-forensics/) | Phishing email forensics | 5/5 | Complete |
 | [003](projects/003-file-integrity/) | File integrity and digital evidence | 5/5 | Complete |
-| 004 | Network traffic investigation | 0/5 | Proposed |
-| 005 | Threat intelligence analysis | 0/5 | Proposed |
+| [004](projects/004-network-traffic/) | Network traffic investigation | 5/5 | Complete |
+| [005](projects/005-threat-intelligence/) | Threat intelligence analysis | 4/5 | Baseline verified; final review pending |
 
 ### Completed investigation: 001
 
@@ -30,7 +29,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 
 [Investigation report](projects/001-auth-log-analysis/INVESTIGATION.md) · [Workflow runs](https://github.com/katiale902/trace-lab/actions) · [Development PR](https://github.com/katiale902/trace-lab/pull/1)
 
-The CI badge updates automatically for main. Milestone counts and the visual preview are maintained in Git commits as research progresses; they are not live telemetry. Private repository access is required.
+The CI badge updates automatically for main. Milestone counts and the visual preview are maintained in Git commits as research progresses; they are not live telemetry. Repository and artifact access depend on GitHub visibility and retention.
 
 ### Completed investigation: 002
 
@@ -52,6 +51,22 @@ The CI badge updates automatically for main. Milestone counts and the visual pre
 
 [Investigation report](projects/003-file-integrity/INVESTIGATION.md) · [Development PR](https://github.com/katiale902/trace-lab/pull/3)
 
+### Completed investigation: 004
+
+![Investigation 004 visual MVP](assets/network-traffic-preview.svg)
+
+Seven synthetic flows, three indicators and eight passing regression tests in the baseline CI run. Merged and verified on main in [CI run 46976348127](https://github.com/katiale902/trace-lab/actions/runs/46976348127).
+
+[Investigation report](projects/004-network-traffic/INVESTIGATION.md) · [Verified baseline CI](https://github.com/katiale902/trace-lab/actions/runs/46951129033) · [Development PR](https://github.com/katiale902/trace-lab/pull/4)
+
+### Investigation 005: threat intelligence
+
+![Investigation 005 visual MVP](assets/threat-intelligence-preview.svg)
+
+Four synthetic observations, two current matches, one expired match and one unmatched observation. Eight regression tests passed in baseline CI.
+
+[Investigation report](projects/005-threat-intelligence/INVESTIGATION.md) · [Baseline CI](https://github.com/katiale902/trace-lab/actions/runs/46949965116) · [Development PR](https://github.com/katiale902/trace-lab/pull/5)
+
 ## Research areas
 
 - Digital forensics and investigations
@@ -67,7 +82,7 @@ Each weekly experiment targets a distinct practical skill and is scoped to a max
 
 ## Research boundaries
 
-All testing is restricted to owned or explicitly authorized environments, synthetic data, and appropriate training labs. Do not commit credentials, personal information, confidential logs, or sensitive operational data. Review artifacts before sharing them outside this private repository.
+All testing is restricted to owned or explicitly authorized environments, synthetic data, and appropriate training labs. Do not commit credentials, personal information, confidential logs, or sensitive operational data. Review artifacts before sharing them publicly.
 
 ## Purpose
 
