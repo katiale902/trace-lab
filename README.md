@@ -46,6 +46,12 @@ The CI badge updates automatically for main. Milestone counts and the visual pre
 
 [Investigation report](projects/002-email-forensics/INVESTIGATION.md) · [Development PR](https://github.com/katiale902/trace-lab/pull/2)
 
+### Current investigation: 003
+
+![Investigation 003 visual MVP](assets/file-integrity-preview.svg)
+
+[Investigation report](projects/003-file-integrity/INVESTIGATION.md) · [Development PR](https://github.com/katiale902/trace-lab/pull/3)
+
 ## Research areas
 
 - Digital forensics and investigations
