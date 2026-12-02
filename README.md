@@ -17,7 +17,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 | [002](projects/002-email-forensics/) | Phishing email forensics | 5/5 | Complete |
 | [003](projects/003-file-integrity/) | File integrity and digital evidence | 5/5 | Complete |
 | [004](projects/004-network-traffic/) | Network traffic investigation | 5/5 | Complete |
-| [005](projects/005-threat-intelligence/) | Threat intelligence analysis | 4/5 | Baseline verified; final review pending |
+| [005](projects/005-threat-intelligence/) | Threat intelligence analysis | 5/5 | Complete |
 
 ### Completed investigation: 001
 
@@ -59,11 +59,11 @@ Seven synthetic flows, three indicators and eight passing regression tests in th
 
 [Investigation report](projects/004-network-traffic/INVESTIGATION.md) · [Verified baseline CI](https://github.com/katiale902/trace-lab/actions/runs/46951129033) · [Development PR](https://github.com/katiale902/trace-lab/pull/4)
 
-### Investigation 005: threat intelligence
+### Completed investigation: 005
 
 ![Investigation 005 visual MVP](assets/threat-intelligence-preview.svg)
 
-Four synthetic observations, two current matches, one expired match and one unmatched observation. Eight regression tests passed in baseline CI.
+Four synthetic observations, two current matches, one expired match and one unmatched observation. Eight regression tests passed in baseline CI and [main CI](https://github.com/katiale902/trace-lab/actions/runs/46978688337).
 
 [Investigation report](projects/005-threat-intelligence/INVESTIGATION.md) · [Baseline CI](https://github.com/katiale902/trace-lab/actions/runs/46949965116) · [Development PR](https://github.com/katiale902/trace-lab/pull/5)
 
