@@ -2,6 +2,11 @@ name: Trace Lab - Email Forensics
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/002-email-forensics/**'
+      - '.github/workflows/email-forensics.yml'
   pull_request:
     paths:
       - 'projects/002-email-forensics/**'
