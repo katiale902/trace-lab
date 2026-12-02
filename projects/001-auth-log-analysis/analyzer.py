@@ -26,7 +26,9 @@ def analyze_logs(lines):
     emitted = set()
     skipped = 0
 
-    for line in lines:
+    for index, line in enumerate(lines):
+        if index >= 10000 or len(line) > 8192:
+            raise ValueError("Synthetic log input limit exceeded")
         match = PATTERN.fullmatch(line.strip())
 
         if not match:
@@ -128,7 +130,10 @@ def analyze_logs(lines):
 
 
 def main():
-    raw = LOG_FILE.read_bytes()
+    with LOG_FILE.open('rb') as stream:
+        raw = stream.read(2_000_001)
+    if len(raw) > 2_000_000:
+        raise ValueError("Synthetic log input limit exceeded")
     report = analyze_logs(raw.decode("utf-8").splitlines())
     report["evidence"] = {"source": "data/auth.log", "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "timestamp_basis": "synthetic local wall time; timezone unspecified"}
 
