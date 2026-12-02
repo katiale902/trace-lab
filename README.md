@@ -16,7 +16,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 | [001](projects/001-auth-log-analysis/) | Authentication log analysis | 5/5 | Complete |
 | [002](projects/002-email-forensics/) | Phishing email forensics | 5/5 | Complete |
 | [003](projects/003-file-integrity/) | File integrity and digital evidence | 5/5 | Complete |
-| [004](projects/004-network-traffic/) | Network traffic investigation | 4/5 | Baseline verified; final review pending |
+| [004](projects/004-network-traffic/) | Network traffic investigation | 5/5 | Complete |
 | 005 | Threat intelligence analysis | 0/5 | Proposed |
 
 ### Completed investigation: 001
@@ -51,11 +51,11 @@ The CI badge updates automatically for main. Milestone counts and the visual pre
 
 [Investigation report](projects/003-file-integrity/INVESTIGATION.md) · [Development PR](https://github.com/katiale902/trace-lab/pull/3)
 
-### Investigation 004: network traffic
+### Completed investigation: 004
 
 ![Investigation 004 visual MVP](assets/network-traffic-preview.svg)
 
-Seven synthetic flows, three indicators and eight passing regression tests in the baseline CI run. Final hardened workflow verification and merge pending.
+Seven synthetic flows, three indicators and eight passing regression tests in the baseline CI run. Merged and verified on main in [CI run 46976348127](https://github.com/katiale902/trace-lab/actions/runs/46976348127).
 
 [Investigation report](projects/004-network-traffic/INVESTIGATION.md) · [Verified baseline CI](https://github.com/katiale902/trace-lab/actions/runs/46951129033) · [Development PR](https://github.com/katiale902/trace-lab/pull/4)
 
