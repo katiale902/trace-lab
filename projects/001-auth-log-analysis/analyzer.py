@@ -3,6 +3,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 import re
 import json
+import hashlib
+from ipaddress import ip_address
 
 BASE = Path(__file__).resolve().parent
 LOG_FILE = BASE / "data" / "auth.log"
@@ -35,6 +37,7 @@ def analyze_logs(lines):
 
         try:
             time = datetime.fromisoformat(timestamp)
+            ip = str(ip_address(ip))
         except ValueError:
             skipped += 1
             continue
@@ -65,6 +68,11 @@ def analyze_logs(lines):
             (t, u) for t, u in ip_failures[ip]
             if time - t <= WINDOW
         ]
+
+        if len(failures[key]) < 5:
+            emitted.discard(("TL-001", key))
+        if len({u for _, u in ip_failures[ip]}) < 4:
+            emitted.discard(("TL-003", ip))
 
         if status == "FAILED":
             failures[key].append(time)
@@ -103,6 +111,7 @@ def analyze_logs(lines):
                 )
 
             failures[key].clear()
+            emitted.discard(("TL-001", key))
 
             if time.hour < 7 or time.hour >= 19:
                 alert(
@@ -119,11 +128,9 @@ def analyze_logs(lines):
 
 
 def main():
-    lines = LOG_FILE.read_text(
-        encoding="utf-8"
-    ).splitlines()
-
-    report = analyze_logs(lines)
+    raw = LOG_FILE.read_bytes()
+    report = analyze_logs(raw.decode("utf-8").splitlines())
+    report["evidence"] = {"source": "data/auth.log", "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "timestamp_basis": "synthetic local wall time; timezone unspecified"}
 
     REPORT_FILE.parent.mkdir(
         parents=True, exist_ok=True

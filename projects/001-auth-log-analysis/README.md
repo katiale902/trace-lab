@@ -32,8 +32,23 @@ All data is synthetic. No production systems, external targets, or real user cre
 - Document limitations and recommendations.
 
 ## Status
-In progress
+Implementation verified: nine tests passed; final merge pending.
 
 ## Date Initiated
 December 2, 2026
 
+
+## Investigation results
+
+[Read the investigation report](INVESTIGATION.md). Expected fixture results: 16 events, 4 alerts, 2 high and 2 medium. Confirmed by [CI run 46941882611](https://github.com/katiale902/trace-lab/actions/runs/46941882611).
+
+## Reproduce
+
+From repository root:
+
+```sh
+python -m unittest discover -s projects/001-auth-log-analysis -p 'test_*.py' -v
+python projects/001-auth-log-analysis/analyzer.py
+```
+
+The JSON report includes a SHA-256 digest of the original input bytes. GitHub Actions runs the tests before publishing the report artifact.

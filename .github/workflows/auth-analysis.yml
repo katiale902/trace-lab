@@ -2,6 +2,10 @@ name: Trace Lab - Authentication Analysis
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'projects/001-auth-log-analysis/**'
+      - '.github/workflows/auth-analysis.yml'
 
 permissions:
   contents: read
@@ -17,14 +21,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c http.extraheader="$auth_header" clone --no-checkout --depth=1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_WORKSPACE"
-          git -C "$GITHUB_WORKSPACE" -c http.extraheader="$auth_header" fetch --depth=1 origin "$GITHUB_SHA"
-          git -C "$GITHUB_WORKSPACE" checkout --detach "$GITHUB_SHA"
+          git init --object-format=sha256 "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -C "$GITHUB_WORKSPACE" -c http.extraheader="$auth_header" fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          git -C "$GITHUB_WORKSPACE" checkout --detach FETCH_HEAD
+          test "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Configure Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Run detection regression tests
+        run: python -m unittest discover -s projects/001-auth-log-analysis -p 'test_*.py' -v
 
       - name: Execute detection engine
         run: |
