@@ -15,7 +15,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 | Case | Research topic | Progress | Status |
 | --- | --- | --- | --- |
 | [001](projects/001-auth-log-analysis/) | Authentication log analysis | 5/5 | Complete |
-| 002 | Phishing email forensics | 0/5 | Proposed |
+| [002](projects/002-email-forensics/) | Phishing email forensics | 2/5 | Verification pending |
 | 003 | File integrity and digital evidence | 0/5 | Proposed |
 | 004 | Network traffic investigation | 0/5 | Proposed |
 | 005 | Threat intelligence analysis | 0/5 | Proposed |
