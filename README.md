@@ -95,3 +95,7 @@ All testing is restricted to owned or explicitly authorized environments, synthe
 ## Purpose
 
 Build a practical, evidence-driven cybersecurity portfolio demonstrating investigative reasoning, technical implementation, and clear communication relevant to remote security roles.
+
+## Final hardening update
+
+Baseline unified CI passed 37 tests ([run 46979043734](https://github.com/katiale902/trace-lab/actions/runs/46979043734)). Final hardening adds six regression tests and bounded fixture reads, strict CSV parsing, bounded streaming file hashing, and strict intelligence record fields with duplicate JSON key rejection. Limits are conservative lab defaults, not calibrated production thresholds. New tests require CI verification. File traversal races, aggregate directory size, MIME nesting and output amplification remain limitations. Trusted immutable synthetic fixtures only. License and private reporting channel remain undecided; no release published.

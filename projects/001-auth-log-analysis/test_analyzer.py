@@ -5,6 +5,10 @@ def event(minute, second=0, status="FAILED", user="alice", ip="192.0.2.1", hour=
     return f"2026-12-02 {hour:02}:{minute:02}:{second:02} {status} user={user} ip={ip}"
 
 class DetectionTests(unittest.TestCase):
+    def test_oversized_line(self):
+        from analyzer import analyze_logs
+        with self.assertRaises(ValueError):
+            analyze_logs(['x' * 8193])
     def rules(self, lines):
         return [a["rule"] for a in analyze_logs(lines)["alerts"]]
 

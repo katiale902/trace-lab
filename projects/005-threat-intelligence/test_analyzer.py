@@ -5,6 +5,12 @@ from datetime import date
 from analyzer import normalize, correlate, BASE
 
 class IntelTests(unittest.TestCase):
+    def test_duplicate_json_key(self):
+        with self.assertRaises(ValueError):
+            correlate(b'[]', b'[{"id":"a","id":"b"}]', date(2026,12,2))
+    def test_invalid_record(self):
+        with self.assertRaises(ValueError):
+            correlate(b'[]', b'[{}]', date(2026,12,2))
     def test_fixture(self):
         a=(BASE/"data/indicators.json").read_bytes()
         b=(BASE/"data/observations.json").read_bytes()
