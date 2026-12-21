@@ -9,7 +9,7 @@ Independent security research lab: digital investigations, threat analysis, defe
 
 ## Release readiness
 
-All five research investigations are complete. Release readiness is separate and remains under review.
+The first five research investigations are complete; a sixth is proposed for review. Release readiness is separate and remains under review.
 
 [Security policy](SECURITY.md) · [Security review](SECURITY-REVIEW.md) · [Contributing](CONTRIBUTING.md)
 
@@ -26,6 +26,7 @@ Progress is completed milestones out of five: scope, implementation, regression 
 | [003](projects/003-file-integrity/) | File integrity and digital evidence | 5/5 | Complete |
 | [004](projects/004-network-traffic/) | Network traffic investigation | 5/5 | Complete |
 | [005](projects/005-threat-intelligence/) | Threat intelligence analysis | 5/5 | Complete |
+| [006](projects/006-binary-headers/INVESTIGATION.md) | Synthetic ELF header evidence | 4/5 | Local regression verification; review/merge pending |
 
 ### Completed investigation: 001
 
