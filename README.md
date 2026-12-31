@@ -7,6 +7,10 @@ Independent security research lab: digital investigations, threat analysis, defe
 ![Investigation 001 visual MVP](assets/trace-lab-preview.svg)
 
 
+**Want to help?** [Review the first synthetic authentication investigation](https://github.com/katiale902/trace-lab/issues/13). Feedback is welcome; licensing is still undecided, so this task asks for a written review rather than redistribution.
+
+[More projects by Katia](https://github.com/katiale902)
+
 ## Release readiness
 
 The first five research investigations are complete; investigations 006 and 007 have local regression evidence and await final review. Release readiness is separate and remains under review.
